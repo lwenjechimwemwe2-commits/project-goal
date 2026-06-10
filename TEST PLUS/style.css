@@ -1,0 +1,127 @@
+:root{
+  --bg: #faf7f0;
+  --card: #ffffff;
+  --muted: #666666;
+  --accent: #2b6cb0;
+  --success: #2f855a;
+  --danger: #e53e3e;
+  --border: #e6e6e6;
+  --max-width: 1000px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:#222;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* page container */
+main{max-width:var(--max-width);margin:28px auto;padding:18px}
+
+/* Header & Nav */
+.sitebar{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:linear-gradient(90deg,#fff,#fbfdff);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{margin:0;color:var(--accent);font-size:1.25rem}
+.nav{display:flex;gap:12px}
+.nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+.nav a:hover{background:#f2f8ff;color:var(--accent)}
+
+/* Hero */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:36px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#f7fbff);box-shadow:0 6px 20px rgba(43,108,176,0.04);margin-bottom:20px}
+.hero .lead{max-width:60%}
+.hero h2{margin:0 0 8px;font-size:1.6rem;color:#153e75}
+.hero p{margin:0;color:var(--muted)}
+
+/* Grid layout for admin/dashboard */
+.grid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+.panel{display:flex;flex-direction:column;gap:12px}
+
+header.site{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+header.site h1{margin:0;font-size:1.4rem;color:var(--accent)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,0.03)}
+
+.muted{color:var(--muted)}
+
+/* Forms */
+label{display:block;font-size:.9rem;margin-bottom:6px}
+input[type="text"],input[type="email"],input[type="password"],select,textarea{
+  width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;background:#fff;font-size:1rem
+}
+button{display:inline-block;padding:8px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
+button.secondary{background:#edf2f7;color:var(--accent);border:1px solid #e6effa}
+
+.small{font-size:0.9rem;color:var(--muted)}
+
+/* Form actions */
+.form-row{display:flex;gap:8px;align-items:center}
+.form-row > *{flex:1}
+
+/* Lists and tables */
+ul.plain{list-style:none;padding-left:0;margin:0}
+li.row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #f0f0f0}
+
+/* Small screens */
+@media (max-width:600px){
+  main{padding:12px;margin:12px}
+  header.site{flex-direction:column;align-items:flex-start}
+}
+
+/* Helpers */
+.right{margin-left:auto}
+.hidden{display:none}
+
+/* merged admin.css */
+body{font-family:Arial,Helvetica,sans-serif;margin:20px}
+header h1{margin:0 0 10px}
+section{border:1px solid #ddd;padding:10px;margin-bottom:10px}
+input,select{padding:6px;margin:4px}
+button{padding:6px 10px;margin:4px}
+ul{list-style:none;padding-left:0}
+li{padding:6px;border-bottom:1px solid #eee}
+
+/* Enhanced UI styles */
+.container{max-width:var(--max-width);margin:24px auto;padding:18px}
+
+/* Buttons */
+.btn{display:inline-block;padding:8px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
+.btn.secondary{background:#edf2f7;color:var(--accent)}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn:hover{filter:brightness(.95)}
+
+/* Form focus */
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(43,108,176,0.12);border-color:var(--accent)}
+
+/* Card header */
+.card h3{margin-top:0}
+
+/* Submissions modal tweaks */
+#submissions-modal{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;box-shadow:0 10px 30px rgba(16,24,40,0.12)}
+#submissions-modal table{width:100%;border-collapse:collapse;margin-top:8px}
+#submissions-modal th, #submissions-modal td{border:1px solid #f1f1f1;padding:8px;text-align:left;vertical-align:top}
+#submissions-modal thead th{background:linear-gradient(180deg,#f7fbff,#ecf6ff);color:var(--accent);font-weight:700}
+#submissions-modal tbody tr:nth-child(even){background:#fbfbfb}
+#submissions-modal {max-height:75vh;overflow:auto}
+
+/* Responsive tweaks for admin */
+@media (max-width:800px){
+  header.site, .card{padding:12px}
+  .btn{width:100%;display:block;margin:8px 0}
+  #submissions-modal{width:95%;left:50%;transform:translate(-50%,-50%)}
+  .grid{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:flex-start}
+}
+
+/* Tables elsewhere */
+table.table{width:100%;border-collapse:collapse}
+table.table th, table.table td{padding:8px;border:1px solid #f0f0f0}
+
+/* Small polish */
+.muted-small{color:var(--muted);font-size:0.9rem}
+
+

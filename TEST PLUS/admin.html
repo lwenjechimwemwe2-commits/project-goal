@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard - Test Hosting</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="app">
+    <header class="site card">
+      <h1>Admin Dashboard</h1>
+      <nav><a href="index.html">Back to site</a></nav>
+    </header>
+
+    <section id="auth">
+      <h2>Auth</h2>
+      <div>
+        <input id="reg-name" placeholder="Name" />
+        <input id="reg-email" placeholder="Email" />
+        <input id="reg-password" type="password" placeholder="Password" />
+        <button id="btn-register">Register</button>
+      </div>
+      <div>
+        <input id="login-email" placeholder="Email" />
+        <input id="login-password" type="password" placeholder="Password" />
+        <button id="btn-login">Login</button>
+      </div>
+    </section>
+
+    <div id="toast" style="position:fixed;right:20px;bottom:20px;z-index:2000;display:none"></div>
+
+    <div class="grid">
+      <div class="panel">
+        <section id="account" style="display:none" class="card">
+          <h2>Account</h2>
+          <label>Organization</label>
+          <input id="acct-org" placeholder="Organization" />
+          <label>Phone</label>
+          <input id="acct-phone" placeholder="Phone (e.g. 2609...)" />
+          <div class="form-row"><button id="btn-account-create" class="btn">Save Account</button></div>
+        </section>
+
+        <section id="tests" style="display:none" class="card">
+          <h2>Tests</h2>
+          <div class="form-row"><input id="test-title" placeholder="Test title" /><input id="test-password" placeholder="Optional password" /><button id="btn-create-test" class="btn">Create Test</button></div>
+          <ul id="tests-list"></ul>
+        </section>
+
+        <section id="questions" style="display:none" class="card">
+          <h2>Questions</h2>
+          <div class="form-row">
+            <select id="q-test-select"></select>
+            <input id="q-prompt" placeholder="Question prompt" />
+          </div>
+          <div class="form-row">
+            <input id="q-choices" placeholder="Choices (comma-separated)" />
+            <input id="q-answer" placeholder="Answer" />
+            <button id="btn-create-question" class="btn">Add Question</button>
+          </div>
+          <ul id="questions-list"></ul>
+        </section>
+      </div>
+
+      <aside class="card" style="height:fit-content">
+        <h3>Host Tools</h3>
+        <p class="small">Publish tests to generate a shareable link. Click "Publish" then share the link.</p>
+        <div style="margin-top:12px"><button id="btn-logout" class="btn ghost" style="display:none">Logout</button></div>
+      </aside>
+    </div>
+
+    <div id="submissions-modal" class="card" style="display:none; position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); max-width:90%; width:800px; max-height:80%; overflow:auto; z-index:1000;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3>Submissions</h3>
+        <div>
+          <button id="export-csv">Export CSV</button>
+          <button id="close-submissions">Close</button>
+        </div>
+      </div>
+      <div id="submissions-container"></div>
+    </div>
+
+    <footer>
+      <button id="btn-logout" style="display:none">Logout</button>
+    </footer>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
